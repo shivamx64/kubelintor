@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: privileged-pod
+  namespace: default
+
+spec:
+  containers:
+    - name: app
+      image: nginx:latest
+
+      securityContext:
+        privileged: true
+
+      resources: {}

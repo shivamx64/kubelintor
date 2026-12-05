@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: hostpath-pod
+
+spec:
+  containers:
+    - name: app
+      image: nginx:latest
+
+      volumeMounts:
+        - name: host-files
+          mountPath: /host
+
+  volumes:
+    - name: host-files
+      hostPath:
+        path: /
+        type: Directory
